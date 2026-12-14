@@ -143,6 +143,8 @@ header.bar{
 .bar-lock:active{background:rgba(255,255,255,.14)}
 
 main#content{flex:1;padding:16px 16px 8px;display:flex;flex-direction:column;gap:10px}
+/* مساحة تحت عشان زرار + مايغطيش آخر صف في القايمة */
+main#content.with-fab{padding-bottom:76px}
 
 .row{
   display:flex;align-items:center;gap:12px;
@@ -481,8 +483,8 @@ nav#tabs .dot{position:absolute;top:7px;inset-inline-start:calc(50% - 15px);widt
 <script>
 'use strict';
 /* ================= إعدادات عامة ================= */
-const APP_VERSION='2.8'; // بيتبمب تلقائيًا من release.ps1
-const APP_VCODE=19;       // بيتبمب تلقائيًا من release.ps1
+const APP_VERSION='2.9'; // بيتبمب تلقائيًا من release.ps1
+const APP_VCODE=20;       // بيتبمب تلقائيًا من release.ps1
 const DEFAULT_UPDATE_URL='https://smoyz.github.io/smoyz-safe/version.json';
 const LS_KEY='smoyz.safe.v1';
 const LS_GUARD='smoyz.safe.guard';
@@ -584,7 +586,10 @@ ar:{
   bioEnableT:'تفعيل الدخول بالبصمة', bioEnableMsg:'اكتب كلمة السر الرئيسية مرة واحدة — هتتحفظ مشفّرة جوه شريحة الأمان بتاعة الموبايل ومتتفتحش غير ببصمتك.',
   bioEnable:'فعّل', bioEnabled:'البصمة اتفعّلت ✓', bioDisabled:'البصمة اتقفلت',
   bioDisableT:'إيقاف البصمة؟', bioDisableMsg:'هترجع تفتح بكلمة السر بس.', bioOff:'أوقف',
-  bioFailed:'البصمة فشلت — جرب تاني', bioInvalidated:'بصمات الجهاز اتغيرت — فعّل البصمة من جديد',
+  bioFailed:'البصمة فشلت — جرب تاني', bioInvalidated:'بصمات الجهاز اتغيرت — البصمة اتقفلت مؤقتًا',
+  bioReT:'نرجّع فتح البصمة؟',
+  bioReMsg:'ضفت بصمة جديدة على الموبايل، فالتطبيق قفل البصمة لحماية بياناتك. تحب نفعّلها تاني دلوقتي؟ مش هتحتاج تكتب كلمة السر — بس لمسة بصمة واحدة.',
+  bioReBtn:'فعّلها تاني',
   setChpw:'غيّر كلمة السر الرئيسية', setChpwS:'هيعاد تشفير كل حاجة بالجديدة',
   chOld:'كلمة السر الحالية', chNew:'الجديدة', chNew2:'تأكيد الجديدة', chGo:'غيّر كلمة السر',
   chShort:'الجديدة لازم 8 أحرف على الأقل', chMismatch:'الجديدة وتأكيدها مش زي بعض', chWrong:'كلمة السر الحالية مش صح',
@@ -632,8 +637,12 @@ ar:{
   placeNew:'مكان جديد', placeEdit:'تعديل المكان',
   plName:'اسم المكان', plNamePh:'بتاع نسخ المفاتيح، الميكانيكي، بيت أحمد...',
   plPin:'حدد موقعي دلوقتي', plPinning:'بحدد موقعك...', plPinned:'الموقع اتحدد ✓',
-  plPinAgain:'حدّث الموقع', plNoLoc:'مش عارف أجيب موقعك — افتح الـGPS وجرب تاني',
+  plPinAgain:'حدّث الموقع', plNoLoc:'مش عارف أجيب موقعك — جرب تاني',
   plNoPerm:'لازم تسمح للتطبيق بالوصول للموقع الأول',
+  plPermBlockT:'إذن الموقع مقفول', plPermBlockMsg:'رفضت إذن الموقع قبل كده فالموبايل مش هيسأل تاني. افتح إعدادات التطبيق ← الأذونات ← الموقع ← اسمح، وبعدين ارجع دوس "حدد موقعي".',
+  plOpenSet:'افتح الإعدادات',
+  plLocOffT:'خدمة الموقع مقفولة', plLocOffMsg:'الموقع مقفول من إعدادات الموبايل نفسه. شغّله وبعدين ارجع دوس "حدد موقعي".', plOpenLoc:'شغّل الموقع',
+  plTimeout:'مش قادر أمسك موقعك — لو جوه مكان مقفول اطلع ناحية الشباك أو برّه شوية، وشغّل الواي فاي (بيساعد في تحديد المكان) وجرب تاني',
   plUrl:'لينك الموقع (اختياري)', plUrlPh:'الصق لينك من خرايط جوجل',
   plUrlHint:'افتح المكان في خرايط جوجل ← مشاركة ← نسخ الرابط، والصقه هنا',
   plNote:'ملاحظة (اختياري)', plNotePh:'الدور التالت، جنب الصيدلية...',
@@ -741,7 +750,10 @@ en:{
   bioEnableT:'Enable fingerprint unlock', bioEnableMsg:'Type your master password once — it will be stored encrypted inside the phone security chip and can only be opened with your fingerprint.',
   bioEnable:'Enable', bioEnabled:'Fingerprint enabled ✓', bioDisabled:'Fingerprint disabled',
   bioDisableT:'Disable fingerprint?', bioDisableMsg:'You will unlock with the password only.', bioOff:'Disable',
-  bioFailed:'Fingerprint failed — try again', bioInvalidated:'Device biometrics changed — enable fingerprint again',
+  bioFailed:'Fingerprint failed — try again', bioInvalidated:'Device biometrics changed — fingerprint unlock paused',
+  bioReT:'Turn fingerprint unlock back on?',
+  bioReMsg:'You added a new fingerprint to this phone, so the app paused fingerprint unlock to protect your data. Turn it back on now? You will not need to retype your password — just one touch.',
+  bioReBtn:'Turn it back on',
   setChpw:'Change master password', setChpwS:'Everything is re-encrypted with the new one',
   chOld:'Current password', chNew:'New password', chNew2:'Confirm new password', chGo:'Change password',
   chShort:'New password must be at least 8 characters', chMismatch:'New passwords do not match', chWrong:'Current password is wrong',
@@ -789,8 +801,12 @@ en:{
   placeNew:'New place', placeEdit:'Edit place',
   plName:'Place name', plNamePh:'Key cutter, mechanic, Ahmed’s place...',
   plPin:'Pin my location now', plPinning:'Getting your location...', plPinned:'Location pinned ✓',
-  plPinAgain:'Update location', plNoLoc:'Could not get your location — turn on GPS and try again',
+  plPinAgain:'Update location', plNoLoc:'Could not get your location — try again',
   plNoPerm:'The app needs location access first',
+  plPermBlockT:'Location permission blocked', plPermBlockMsg:'You denied location access before, so the phone will not ask again. Open app settings → Permissions → Location → Allow, then come back and tap "Pin my location".',
+  plOpenSet:'Open settings',
+  plLocOffT:'Location is turned off', plLocOffMsg:'Location is switched off in your phone settings. Turn it on, then come back and tap "Pin my location".', plOpenLoc:'Turn on location',
+  plTimeout:'Could not get a fix — if you are indoors move near a window or step outside, turn Wi-Fi on (it helps positioning) and try again',
   plUrl:'Map link (optional)', plUrlPh:'Paste a Google Maps link',
   plUrlHint:'Open the place in Google Maps → Share → Copy link, and paste it here',
   plNote:'Note (optional)', plNotePh:'Third floor, next to the pharmacy...',
@@ -1070,9 +1086,29 @@ window.__khaznaBioUnlock=pw=>{
   if(typeof pw==='string'&&pw)unlockWith(pw,true);
 };
 window.__khaznaBioState=st=>{
-  if(st==='enabled'){toast(t('bioEnabled'));closeSheet();if(vault&&currentTab==='set')renderTab()}
+  if(st==='enabled'){
+    toast(t('bioEnabled'));closeSheet();
+    if(vault){vault.settings.bioOn=true;persist();if(currentTab==='set')renderTab()}
+  }
   else if(st==='invalidated'){toast(t('bioInvalidated'));if(vault&&currentTab==='set')renderTab()}
 };
+function bioNeedsRearm(){
+  try{return !!(window.Khazna&&window.Khazna.bioNeedsRearm&&window.Khazna.bioNeedsRearm())}
+  catch(e){return false}
+}
+/* بعد الفتح بكلمة السر: عرض إعادة تفعيل البصمة بضغطة واحدة */
+function offerBioRearm(pw){
+  setTimeout(async()=>{
+    if(!vault||bioStatus()!=='ready')return;
+    const yes=await confirmDlg(t('bioReT'),t('bioReMsg'),{yesLabel:t('bioReBtn')});
+    if(yes){try{window.Khazna.biometricEnable(pw)}catch(e){}}
+    else{
+      /* مش عايزها → منسألش تاني */
+      try{window.Khazna.biometricDisable()}catch(e){}
+      vault.settings.bioOn=false;await persist();
+    }
+  },800);
+}
 function showBioButton(){
   const b=$('#lk-bio');
   if(bioStatus()==='enabled'){
@@ -1161,6 +1197,8 @@ async function unlockWith(pw,fromBio){
       if(!vault.settings.autolockMin||vault.settings.autolockMin===3)vault.settings.autolockMin=10;
       vault.settings.lockV2=true;migrated=true;
     }
+    /* مين كان مفعّل البصمة قبل ما نبدأ نسجّلها في الإعدادات */
+    if(vault.settings.bioOn===undefined&&bioStatus()==='enabled'){vault.settings.bioOn=true;migrated=true}
     /* أقساط قديمة من غير "شهر أول قسط": نستنتجه بحيث حالتها الحالية ماتتغيرش */
     const mkNow=monthKey();
     vault.money.forEach(m=>{
@@ -1176,6 +1214,8 @@ async function unlockWith(pw,fromBio){
     $('#lk-pw').value='';
     btn.disabled=false;btn.textContent=t('lkBtn');
     openMain();
+    /* بصمات الجهاز اتغيرت فاتقفل المفتاح — نرجّعه بلمسة من غير ما يكتب كلمة السر تاني */
+    if(!fromBio&&bioStatus()==='ready'&&(bioNeedsRearm()||vault.settings.bioOn))offerBioRearm(pw);
   }catch(ex){
     const g=loadGuard();g.n++;
     if(g.n>=3)g.until=Date.now()+Math.min(5*Math.pow(2,g.n-3),300)*1000;
@@ -1420,6 +1460,16 @@ function openMain(){
 
 /* ================= الجديد في التحديث ================= */
 const CHANGELOG={
+  '2.9':{
+    ar:['📍 **الأماكن اتصلحت** — "حدد موقعي" كان بياخد الإشارة من الأقمار الصناعية بس، وديه مابتوصلش جوه المحلات والمباني. دلوقتي بياخدها من الشبكة والأقمار مع بعض فالموقع بيتحدد في ثواني وانت جوه',
+        '🔧 ولو الإذن مرفوض أو خدمة الموقع مقفولة، التطبيق بقى يقولك ويوديك للإعدادات على طول بدل رسالة فشل غامضة',
+        '➕ زرار الإضافة مابقاش يغطي آخر صف في القايمة — بقيت تقدر تنسخ آخر باسورد',
+        '👆 لما تضيف بصمة جديدة للموبايل، التطبيق بيرجّع فتح البصمة بلمسة واحدة — من غير ما تكتب كلمة السر وتعيد التفعيل من الأول'],
+    en:['📍 **Places fixed** — "Pin my location" only listened to satellite GPS, which does not reach inside shops and buildings. It now uses network positioning and GPS together, so you get a fix in seconds indoors',
+        '🔧 If the permission is blocked or location is switched off, the app now tells you and takes you straight to the right settings screen instead of failing silently',
+        '➕ The add button no longer covers the last row in a list — you can reach the copy button on the last entry',
+        '👆 After you add a new fingerprint to your phone, the app restores fingerprint unlock with a single touch — no retyping your password and setting it up again']
+  },
   '2.8':{
     ar:['💾 نسخة احتياطية تلقائية كل 30 يوم — من الإعدادات اختار فولدر مرة واحدة، والتطبيق هيحفظ فيه نسخة متشفّرة لوحده (وبيسيب آخر 5 نسخ)',
         '📍 لما تلصق لينك موقع فيه إحداثيات، المكان بيتحدد لوحده على طول قبل ما تحفظ',
@@ -1515,8 +1565,10 @@ $('#fab').addEventListener('click',()=>{
 
 function renderTab(){
   if(!vault)return;
-  $('#fab').classList.toggle('hide',currentTab==='set');
+  const fabHidden=currentTab==='set';
+  $('#fab').classList.toggle('hide',fabHidden);
   const c=$('#content');
+  c.classList.toggle('with-fab',!fabHidden);
   if(currentTab==='pw')renderPw(c);
   else if(currentTab==='cards')renderCards(c);
   else if(currentTab==='money')renderMoney(c);
@@ -2142,7 +2194,7 @@ function getLocation(){
     if(window.Khazna&&window.Khazna.getLocation){
       window.__khaznaLocation=r=>{window.__khaznaLocation=null;finish(r||{ok:false})};
       try{window.Khazna.getLocation()}catch(e){finish({ok:false})}
-      setTimeout(()=>finish({ok:false,err:'timeout'}),45000);
+      setTimeout(()=>finish({ok:false,err:'timeout'}),26000);
       return;
     }
     if(!navigator.geolocation){finish({ok:false});return}
@@ -2285,9 +2337,18 @@ function openPlaceForm(id){
     const btn=$('#pl-pin'),txt=$('#pl-pin-t');
     btn.disabled=true;txt.textContent=t('plPinning');
     const r=await getLocation();
-    btn.disabled=false;
-    if(r&&r.ok){lat=Number(r.lat);lng=Number(r.lng);paint();toast(t('plPinned'))}
-    else{paint();toast(r&&r.err==='perm'?t('plNoPerm'):t('plNoLoc'))}
+    btn.disabled=false;paint();
+    if(r&&r.ok){lat=Number(r.lat);lng=Number(r.lng);fromLink=false;paint();toast(t('plPinned'));return}
+    const err=(r&&r.err)||'fail';
+    if(err==='blocked'){
+      const yes=await confirmDlg(t('plPermBlockT'),t('plPermBlockMsg'),{yesLabel:t('plOpenSet')});
+      if(yes){try{window.Khazna.openAppSettings()}catch(e){}}
+    }else if(err==='off'){
+      const yes=await confirmDlg(t('plLocOffT'),t('plLocOffMsg'),{yesLabel:t('plOpenLoc')});
+      if(yes){try{window.Khazna.openLocationSettings()}catch(e){}}
+    }else if(err==='perm')toast(t('plNoPerm'));
+    else if(err==='timeout')toast(t('plTimeout'));
+    else toast(t('plNoLoc'));
   });
   if($('#pl-open'))$('#pl-open').addEventListener('click',()=>{
     openPlaceMap({name:$('#pl-name').value.trim()||p.name,lat,lng,url:$('#pl-url').value});
@@ -2712,7 +2773,11 @@ function bioToggle(){
   const st=bioStatus();
   if(st==='enabled'){
     confirmDlg(t('bioDisableT'),t('bioDisableMsg'),{danger:true,yesLabel:t('bioOff')}).then(yes=>{
-      if(yes){try{window.Khazna.biometricDisable()}catch(e){}toast(t('bioDisabled'));renderTab()}
+      if(yes){
+        try{window.Khazna.biometricDisable()}catch(e){}
+        vault.settings.bioOn=false;persist();
+        toast(t('bioDisabled'));renderTab();
+      }
     });
     return;
   }
